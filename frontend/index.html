@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charity Donation Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <h1>Charity Donation Tracker</h1>
+      <div class="wallet">
+        <span id="wallet-label">Wallet not connected</span>
+        <button id="connect">Connect MetaMask</button>
+      </div>
+    </div>
+    <nav class="wrap" id="tabs">
+      <button data-tab="campaigns" class="on">Campaigns</button>
+      <button data-tab="history">Donation history</button>
+      <button data-tab="allocations">Fund allocation</button>
+      <button data-tab="verify">Verify</button>
+      <button data-tab="admin">Admin</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p id="notice" role="status" hidden></p>
+
+    <section id="campaigns">
+      <dl class="totals">
+        <div><dt>Total donated</dt><dd id="total-raised">–</dd></div>
+        <div><dt>Total allocated</dt><dd id="total-allocated">–</dd></div>
+        <div><dt>Donations</dt><dd id="total-count">–</dd></div>
+      </dl>
+      <div class="split">
+        <div>
+          <h2>Campaigns</h2>
+          <div id="campaign-list"></div>
+        </div>
+        <form id="donate-form" class="panel">
+          <h2>Make a test donation</h2>
+          <label>Campaign<select name="campaign" required></select></label>
+          <label>Amount (test ETH)<input name="amount" inputmode="decimal" placeholder="0.5" required></label>
+          <label>Your name (optional, public)<input name="donor" maxlength="60"></label>
+          <label>Message (optional, public)<input name="message" maxlength="140"></label>
+          <button>Donate</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="history" hidden>
+      <h2>Donation history</h2>
+      <label class="check"><input type="checkbox" id="only-mine"> Show only my donations</label>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Donor</th><th>Campaign</th><th>Amount</th><th>Transaction</th><th></th></tr></thead>
+          <tbody id="donation-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="allocations" hidden>
+      <h2>Fund allocation</h2>
+      <p>Every payment the administrator makes from campaign funds.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Campaign</th><th>Purpose</th><th>Recipient</th><th>Amount</th></tr></thead>
+          <tbody id="allocation-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="verify" hidden>
+      <h2>Verify a donation</h2>
+      <form id="verify-form" class="panel">
+        <label>Donation ID or transaction hash<input name="query" placeholder="1 or 0x…" required></label>
+        <button>Verify</button>
+      </form>
+      <div id="verify-result" aria-live="polite"></div>
+    </section>
+
+    <section id="admin" hidden>
+      <h2>Admin</h2>
+      <p id="admin-locked">Connect the account that deployed the contract to use this page.</p>
+      <div id="admin-tools" class="split" hidden>
+        <form id="campaign-form" class="panel">
+          <h3>Create or edit a campaign</h3>
+          <label>Campaign<select name="target"></select></label>
+          <label>Name<input name="name" maxlength="80" required></label>
+          <label>Description<textarea name="description" maxlength="300" rows="3"></textarea></label>
+          <label>Goal (test ETH)<input name="goal" inputmode="decimal" required></label>
+          <button>Save campaign</button>
+          <button type="button" id="toggle-active" class="quiet" hidden>Close campaign</button>
+        </form>
+        <form id="allocate-form" class="panel">
+          <h3>Allocate funds</h3>
+          <label>Campaign<select name="campaign" required></select></label>
+          <label>Recipient address<input name="recipient" placeholder="0x…" required></label>
+          <label>Amount (test ETH)<input name="amount" inputmode="decimal" required></label>
+          <label>Purpose<input name="purpose" maxlength="140" required></label>
+          <button>Allocate funds</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Semester prototype. Uses test ETH on a local blockchain, not real money.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/abi.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
